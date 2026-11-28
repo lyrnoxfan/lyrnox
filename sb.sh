@@ -14,7 +14,7 @@ for c in curl tar ss; do command -v $c >/dev/null || { echo "缺少 $c"; exit 1;
 # ---- 已装过则先卸载（只动本脚本装的，以 sb-update 为标记）----
 if [ -e /usr/local/bin/sb-update ]; then
   systemctl disable --now sing-box sb-update.timer >/dev/null 2>&1 || true
-  rm -rf $D $SB /usr/local/bin/sb-update /etc/systemd/system/sing-box.service /etc/systemd/system/sb-update.*
+  rm -rf $D $SB /usr/local/bin/sb-update /etc/systemd/system/sing-box.service /etc/systemd/system/sb-update.* /etc/nginx/sites-enabled/sb-destfix
   systemctl daemon-reload
   echo "已卸载旧安装，重新安装中（密钥全部重新生成，请使用下面的新链接）..."
 elif [ -e /etc/systemd/system/sing-box.service ]; then
